@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f7f5">
+  <meta name="description" content="Transcribe audio en tu dispositivo con Whisper.">
+  <title>Audio a Texto</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <main class="contenedor">
+    <header class="encabezado">
+      <div class="marca" aria-hidden="true">Aa</div>
+      <div>
+        <p class="sobre-titulo">TRANSCRIPCIÓN PRIVADA Y GRATUITA</p>
+        <h1>Audio a Texto</h1>
+        <p class="introduccion">Convierte una grabación o un archivo de audio en texto, directamente en este dispositivo.</p>
+      </div>
+    </header>
+
+    <section class="tarjeta" aria-labelledby="paso-uno">
+      <div class="titulo-paso"><span class="numero">1</span><div><h2 id="paso-uno">Sube o graba tu audio</h2><p>Elige un archivo o usa el micrófono.</p></div></div>
+      <label class="etiqueta-archivo" for="archivo-audio">Seleccionar archivo de audio</label>
+      <input id="archivo-audio" type="file" accept="audio/*,.mp3,.wav,.m4a,.ogg,.webm">
+      <p id="nombre-archivo" class="detalle">También puedes grabar desde aquí.</p>
+
+      <div class="controles-grabacion">
+        <button id="boton-grabar" class="boton boton-grabar" type="button">● Grabar</button>
+        <button id="boton-detener" class="boton boton-secundario" type="button" disabled>Detener</button>
+        <span id="cronometro" class="cronometro" aria-live="polite">00:00</span>
+      </div>
+      <p class="nota">Al grabar se activan, si el dispositivo lo permite, la cancelación de ruido, la supresión de eco y el ajuste automático del volumen.</p>
+    </section>
+
+    <section class="tarjeta" aria-labelledby="paso-dos">
+      <div class="titulo-paso"><span class="numero">2</span><div><h2 id="paso-dos">Transcribe</h2><p>Selecciona el idioma que se habla en el audio.</p></div></div>
+      <label class="etiqueta" for="idioma">Idioma del audio</label>
+      <select id="idioma">
+        <option value="spanish" selected>Español</option>
+        <option value="english">Inglés</option>
+        <option value="portuguese">Portugués</option>
+        <option value="french">Francés</option>
+        <option value="german">Alemán</option>
+        <option value="italian">Italiano</option>
+        <option value="automatic">Detectar automáticamente</option>
+      </select>
+      <button id="boton-transcribir" class="boton boton-principal" type="button" disabled>Transcribir audio</button>
+      <div id="estado" class="estado" role="status" aria-live="polite">Selecciona un archivo o graba un audio para comenzar.</div>
+      <div id="progreso-contenedor" class="progreso-contenedor" hidden>
+        <progress id="progreso" max="100" value="0">0%</progress>
+        <span id="texto-progreso" class="detalle"></span>
+      </div>
+    </section>
+
+    <section class="tarjeta" aria-labelledby="paso-tres">
+      <div class="titulo-paso"><span class="numero">3</span><div><h2 id="paso-tres">Tu texto</h2><p>Revisa, copia o descarga el resultado.</p></div></div>
+      <label class="sr-only" for="texto-resultado">Texto transcrito</label>
+      <textarea id="texto-resultado" placeholder="Aquí aparecerá la transcripción…" spellcheck="true"></textarea>
+      <div class="acciones">
+        <button id="boton-copiar" class="boton boton-secundario" type="button" disabled>Copiar texto</button>
+        <button id="boton-descargar" class="boton boton-secundario" type="button" disabled>Descargar como .txt</button>
+        <button id="boton-borrar" class="boton boton-ligero" type="button">Borrar y empezar de nuevo</button>
+      </div>
+    </section>
+
+    <footer><p>La transcripción se procesa en este navegador. La primera vez necesitas internet para descargar la librería y el modelo.</p></footer>
+  </main>
+</body>
+</html>
+
