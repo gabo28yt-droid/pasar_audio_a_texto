@@ -36,6 +36,12 @@
 
     <section class="tarjeta" aria-labelledby="paso-dos">
       <div class="titulo-paso"><span class="numero">2</span><div><h2 id="paso-dos">Transcribe</h2><p>Selecciona el idioma que se habla en el audio.</p></div></div>
+      <label class="etiqueta" for="modelo">Modo de transcripción</label>
+      <select id="modelo">
+        <option value="tiny" selected>Rápido para teléfono — Whisper Tiny</option>
+        <option value="base">Más precisión — Whisper Base (descarga adicional de unos 80 MB)</option>
+      </select>
+      <p class="nota">Tiny es más ligero. Base puede reconocer mejor algunas palabras, pero tarda más y necesita más memoria. La primera vez que elijas Base, descarga sus archivos con wifi.</p>
       <label class="etiqueta" for="idioma">Idioma del audio</label>
       <select id="idioma">
         <option value="spanish" selected>Español</option>
